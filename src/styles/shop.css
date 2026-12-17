@@ -1,0 +1,613 @@
+/* =====================================================
+   Shopping: product popup, cart panel, "added" message
+   ===================================================== */
+
+/* ---------- Clickable product picture ---------- */
+button.product-img {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+}
+
+.quick-view {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.product-card:hover .quick-view {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.product-name {
+  cursor: pointer;
+}
+
+.product-name:hover {
+  color: var(--orange);
+}
+
+/* ---------- Product popup ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(4px);
+  animation: fade-in 0.3s ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.modal {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  padding: 28px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+  animation: modal-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--light);
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: #e6e6e6;
+}
+
+.modal-img {
+  position: relative;
+  min-height: 420px;
+  border-radius: 18px;
+  background: var(--light);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.modal-img img {
+  width: 82%;
+  height: 82%;
+  max-height: 460px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  animation: modal-img-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+}
+
+.modal-img.fill img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+@keyframes modal-img-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-4deg);
+  }
+}
+
+.modal-img .product-tag {
+  top: 16px;
+  left: 16px;
+}
+
+.modal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.modal-type {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff0e8;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.modal-info h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  padding-right: 40px;
+}
+
+.modal-rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 14px;
+}
+
+.modal-rating strong {
+  margin-left: 6px;
+}
+
+.modal-rating span {
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.modal-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-price strong {
+  font-size: 30px;
+  color: var(--orange);
+}
+
+.modal-price s {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.modal-price .off {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.modal-desc {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.modal-block h5 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size {
+  min-width: 48px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border) !important;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.size:hover {
+  border-color: var(--dark) !important;
+}
+
+.size.on {
+  background: var(--dark);
+  border-color: var(--dark) !important;
+  color: #fff;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.qty button {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  transition: background 0.2s;
+}
+
+.qty button:hover {
+  background: var(--light);
+}
+
+.qty span {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.qty.small button {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+
+.qty.small span {
+  min-width: 24px;
+  font-size: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.modal-add {
+  flex: 1;
+  justify-content: center;
+  padding: 15px 24px;
+  font-size: 15px;
+}
+
+.modal-add.done {
+  background: #1a9b4b;
+}
+
+.modal-like {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border) !important;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s;
+}
+
+.modal-like:hover,
+.modal-like.liked {
+  color: var(--orange);
+  border-color: var(--orange) !important;
+}
+
+.modal-features {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: #3a3a3a;
+}
+
+.modal-perks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.modal-perks div {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.modal-perks svg {
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.modal-perks small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ---------- Cart panel ---------- */
+.drawer-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.drawer-wrap.open {
+  pointer-events: auto;
+}
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.45);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.drawer-wrap.open .drawer-backdrop {
+  opacity: 1;
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.drawer-wrap.open .drawer {
+  transform: none;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-head h3 {
+  font-size: 26px;
+}
+
+.drawer-head button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--light);
+}
+
+.drawer-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--muted);
+}
+
+.drawer-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px;
+}
+
+.drawer-item {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  animation: fade-in 0.3s ease both;
+}
+
+.drawer-img {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  background: var(--light);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.drawer-img img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.drawer-img img.fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+.drawer-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.drawer-info span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.drawer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.drawer-right button {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.drawer-right button:hover {
+  color: var(--orange);
+}
+
+.drawer-foot {
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 8px;
+}
+
+.drawer-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.drawer-line.total {
+  font-size: 18px;
+  font-weight: 700;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.drawer-note {
+  color: var(--orange);
+  font-size: 12px;
+}
+
+.drawer-checkout {
+  justify-content: center;
+  margin-top: 8px;
+  padding: 15px;
+}
+
+/* ---------- "Added to cart" message ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 10px;
+  border-radius: 18px;
+  background: var(--dark);
+  color: #fff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  transform: translateX(-50%);
+  animation: toast-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 30px);
+  }
+}
+
+.toast img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.toast span {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #bbb;
+  max-width: 200px;
+}
+
+.toast strong {
+  color: #fff;
+  font-size: 14px;
+}
+
+.toast button {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .modal {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .modal-img {
+    min-height: 280px;
+  }
+
+  .modal-perks {
+    grid-template-columns: 1fr;
+  }
+
+  .toast {
+    width: calc(100% - 24px);
+  }
+
+  .toast span {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal-backdrop,
+  .modal-img img,
+  .toast,
+  .drawer-item {
+    animation: none;
+  }
+
+  .drawer,
+  .drawer-backdrop {
+    transition: none;
+  }
+}
