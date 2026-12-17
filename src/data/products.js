@@ -30,8 +30,6 @@ export const products = [
   { id: 17, name: 'Keeper Leg Guards', type: 'Pads', price: 55, rating: 4.5, image: '/images/sp22.png' },
 ]
 
-// Products shown in the small cards at the bottom of the hero
-export const heroProducts = [2, 6, 8, 10]
 
 export const testimonials = [
   { name: 'Sara Khan', role: 'Tennis player', image: '/images/sp8.png', text: 'Wow, this gear is way better than I expected! It feels super solid, comfy, and perfect for my workouts.' },

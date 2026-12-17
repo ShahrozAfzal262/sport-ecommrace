@@ -1,11 +1,7 @@
 import { Arrow } from './Icons'
-import ProductCard from './ProductCard'
 import Reveal from './Reveal'
-import { products, heroProducts } from '../data/products'
 
-export default function Hero({ wishlist, onLike, onAdd, onOpen }) {
-  const items = heroProducts.map((id) => products.find((p) => p.id === id))
-
+export default function Hero() {
   return (
     <section id="home" className="hero container">
       <Reveal type="zoom" className="hero-box" style={{ backgroundImage: 'url(/images/sp5.png)' }}>
@@ -32,20 +28,6 @@ export default function Hero({ wishlist, onLike, onAdd, onOpen }) {
           <Reveal as="h3" type="up" delay={1}>
             Gear Up <br /> With Confidence
           </Reveal>
-          <div className="hero-products">
-            {items.map((p, i) => (
-              <Reveal key={p.id} type="blur" delay={1.1 + i * 0.12}>
-                <ProductCard
-                  product={p}
-                  small
-                  liked={wishlist.includes(p.id)}
-                  onLike={onLike}
-                  onAdd={onAdd}
-                  onOpen={onOpen}
-                />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </Reveal>
     </section>

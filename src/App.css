@@ -182,7 +182,10 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.1) 100%);
+  /* Theme colours: dark green from the left, soft orange glow on the right */
+  background:
+    radial-gradient(ellipse at 85% 110%, rgba(255, 90, 31, 0.35) 0%, transparent 55%),
+    linear-gradient(90deg, rgba(8, 38, 23, 0.94) 0%, rgba(10, 46, 28, 0.7) 45%, rgba(12, 46, 28, 0.25) 100%);
 }
 
 .hero-content,

@@ -61,7 +61,7 @@ export default function App() {
     <>
       <Navbar cartCount={cartCount} wishCount={wishlist.length} onCart={() => setCartOpen(true)} />
       <main>
-        <Hero {...shared} />
+        <Hero />
         <Intro />
         <Showcase />
         <Categories />
